@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Brian Fitzpatrick | Board Director &amp; Infrastructure Executive</title>
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect fill='%234A6FA5' width='64' height='64' rx='12'/><text x='32' y='42' font-size='28' font-weight='bold' fill='white' text-anchor='middle' font-family='Georgia,serif'>BF</text></svg>">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		:root {
+			--navy: #1C2535;
+			--navy-light: #2A3A52;
+			--gold: #4A6FA5;
+			--gold-dark: #345080;
+			--gold-soft: rgba(74, 111, 165, 0.07);
+			--gold-border: rgba(74, 111, 165, 0.18);
+			--accent: #5B8AC4;
+			--accent-light: #e8eef7;
+			--accent-pale: #EEF2F7;
+			--hero-bg: linear-gradient(165deg, #EEF2F7 0%, #ffffff 40%, #F5F7FA 100%);
+			--band-blue: #F0F3F7;
+			--band-deep: #E8EDF4;
+			--white: #ffffff;
+			--off-white: #fafbfc;
+			--bg-section: #f4f6f8;
+			--text-primary: #1C2535;
+			--text-secondary: #4A5568;
+			--text-muted: #8896A8;
+			--border: #E2E6ED;
+			--border-light: #EDF0F5;
+			--shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+			--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+			--shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.08);
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		::-webkit-scrollbar {
+			width: 5px;
+		}
+
+		::-webkit-scrollbar-track {
+			background: var(--off-white);
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: var(--border);
+			border-radius: 3px;
+		}
+
+		::-webkit-scrollbar-thumb:hover {
+			background: var(--gold);
+		}
+
+		body {
+			font-family: Georgia, 'Times New Roman', serif;
+			color: var(--text-primary);
+			background: var(--white);
+			line-height: 1.7;
+			font-size: 16px;
+		}
+
+		/* Navigation */
+		nav {
+			position: sticky;
+			top: 0;
+			background: var(--white);
+			border-bottom: 1px solid var(--border);
+			padding: 1rem 2rem;
+			z-index: 1000;
+			box-shadow: var(--shadow-sm);
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		}
+
+		.nav-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.nav-brand {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.05rem;
+			color: var(--navy);
+			font-weight: 700;
+			letter-spacing: 0.3px;
+		}
+
+		.nav-brand span {
+			color: var(--accent);
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 0.15rem;
+			list-style: none;
+			overflow-x: auto;
+			-webkit-overflow-scrolling: touch;
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+			mask-image: linear-gradient(to right, black 88%, transparent 100%);
+			-webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+		}
+		.nav-links::-webkit-scrollbar { display: none }
+		.nav-links.scrolled-end { mask-image: linear-gradient(to left, black 88%, transparent 100%); -webkit-mask-image: linear-gradient(to left, black 88%, transparent 100%); }
+		.nav-links.scrolled-mid { mask-image: linear-gradient(to right, transparent 0%, black 8%, black 88%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 88%, transparent 100%); }
+
+		.nav-links a {
+			color: var(--text-muted);
+			text-decoration: none;
+			font-size: 0.78rem;
+			padding: 0.35rem 0.7rem;
+			border-radius: 6px;
+			white-space: nowrap;
+			transition: all 0.2s;
+			cursor: pointer;
+			font-weight: 500;
+			letter-spacing: 0.2px;
+		}
+
+		.nav-links a:hover {
+			color: var(--text-primary);
+			background: var(--bg-section);
+		}
+
+		.nav-links a.active {
+			color: var(--gold-dark);
+			background: var(--gold-soft);
+			font-weight: 600;
+		}
+
+		/* Contact Dropdown */
+		.nav-dropdown {
+			position: relative;
+		}
+		.nav-dropdown-menu {
+			display: none;
+			position: absolute;
+			top: 100%;
+			right: 0;
+			background: var(--white);
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			box-shadow: var(--shadow-md);
+			padding: 0.5rem 0;
+			min-width: 160px;
+			z-index: 1001;
+		}
+		.nav-dropdown-menu.open {
+			display: block;
+		}
+		.nav-dropdown-menu a {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.6rem 1rem;
+			color: var(--text-secondary);
+			text-decoration: none;
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 0.82rem;
+			font-weight: 500;
+			transition: all 0.2s;
+			white-space: nowrap;
+		}
+		.nav-dropdown-menu a:hover {
+			color: var(--gold-dark);
+			background: var(--gold-soft);
+		}
+
+		/* Sections */
+		.section {
+			display: none;
+			padding: 4rem 2rem;
+		}
+
+		.section.visible {
+			display: block;
+		}
+
+		.section.hero.visible {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 100vh;
+			padding: 2rem;
+		}
+		@media (max-width: 768px) {
+			.section.hero.visible {
+				min-height: auto;
+				padding: 2rem 1.2rem;
+				align-items: flex-start;
+			}
+		}
+
+		.section.hero {
+			background: var(--hero-bg);
+		}
+
+
+		.section.board-value {
+			background: var(--band-blue);
+		}
+
+		.section.track-record {
+			background: var(--band-blue);
+		}
+
+		.section.advisory {
+			background: var(--white);
+		}
+
+		.section.global-reach {
+			background: var(--band-blue);
+		}
+
+		.section.scale {
+			background: var(--white);
+		}
+
+		.section.awards {
+			background: var(--band-blue);
+		}
+
+		.section.contact {
+			background: var(--white);
+		}
+
+		.section-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			width: 100%;
+		}
+
+		/* Section Headers (12.1 Three-tier) */
+		.section-label {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 0.7rem;
+			text-transform: uppercase;
+			letter-spacing: 3.5px;
+			color: var(--gold);
+			margin-bottom: 0.6rem;
+			font-weight: 700;
+		}
+
+		.section-title {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 2rem;
+			color: var(--navy);
+			margin-bottom: 0.5rem;
+			line-height: 1.25;
+			font-weight: 700;
+		}
+
+		.section-subtitle {
+			font-size: 1.05rem;
+			color: var(--text-secondary);
+			margin-bottom: 2.8rem;
+			max-width: 700px;
+			line-height: 1.75;
+		}
+
+		/* Gold accent divider (12.6) */
+		.gold-line {
+			width: 36px;
+			height: 2.5px;
+			background: linear-gradient(to right, var(--accent), var(--gold-dark));
+			border-radius: 2px;
+			margin-bottom: 1.5rem;
+		}
+
+		/* Hero Section */
+		.hero-content {
+			text-align: center;
+			max-width: 800px;
+		}
+		.hero-pretitle-label {
+			font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;font-size:0.72rem;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:0.8rem;font-weight:600;
+		}
+		.hero-name {
+			font-family:Georgia,'Times New Roman',serif;font-size:3.4rem;color:var(--navy);margin-bottom:0.5rem;line-height:1.1;font-weight:700;letter-spacing:-0.5px;
+		}
+		.hero-tagline {
+			font-family:Georgia,'Times New Roman',serif;font-size:1.15rem;color:var(--text-secondary);margin-bottom:2rem;font-weight:400;font-style:italic;line-height:1.6;
+		}
+		.hero-summary {
+			font-size:1rem;color:var(--text-secondary);line-height:1.9;margin-bottom:2.5rem;max-width:680px;margin-left:auto;margin-right:auto;
+		}
+		.hero-stats {
+			display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:2.8rem;border:1px solid var(--gold-border);border-radius:8px;overflow:hidden;background:var(--accent-pale);
+		}
+		.hero-stat {
+			padding:1.6rem 1rem;border-right:1px solid var(--gold-border);
+		}
+		.hero-stat:last-child{border-right:none}
+		.hero-stat-num {
+			font-family:Georgia,'Times New Roman',serif;font-size:1.9rem;color:var(--gold-dark);font-weight:700;line-height:1;
+		}
+		.hero-stat-label {
+			font-size:0.65rem;color:var(--text-secondary);margin-top:0.5rem;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;line-height:1.45;
+		}
+		.hero-cta {
+			display: inline-flex;
+			gap: 1.5rem;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		.hero-contact {
+			display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;font-size:0.82rem;color:var(--text-muted);margin-top:1.8rem;
+		}
+		.hero-contact a{color:var(--text-secondary);text-decoration:none;transition:color 0.2s;display:flex;align-items:center;gap:0.4rem}
+		.hero-contact a:hover{color:var(--gold)}
+
+		/* Logo Marquee */
+		.logo-marquee-wrap {
+			width:100%;overflow:hidden;margin-top:1.5rem;margin-bottom:0;padding:0.7rem 0;border-top:1px solid var(--border-light);position:relative;
+		}
+		.logo-marquee-wrap::before,.logo-marquee-wrap::after {
+			content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none;
+		}
+		.logo-marquee-wrap::before{left:0;background:linear-gradient(to right,#F5F7FA,transparent)}
+		.logo-marquee-wrap::after{right:0;background:linear-gradient(to left,#F5F7FA,transparent)}
+		.logo-marquee-label {
+			text-align:center;font-size:0.55rem;text-transform:uppercase;letter-spacing:3px;color:var(--text-muted);margin-bottom:0.5rem;font-weight:600;
+		}
+		.logo-track {
+			display:flex;width:max-content;animation:marquee 50s linear infinite;
+		}
+		.logo-track:hover{animation-play-state:paused}
+		.logo-item {
+			flex-shrink:0;padding:0 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3rem;
+		}
+		.logo-item img {
+			height:24px;width:auto;max-width:70px;object-fit:contain;filter:grayscale(100%) opacity(0.5);transition:filter 0.4s ease;
+		}
+		.logo-item svg {
+			filter:grayscale(100%) opacity(0.5);transition:filter 0.4s ease;
+		}
+		.logo-item:hover img, .logo-item:hover svg {
+			filter:grayscale(0%) opacity(1);
+		}
+		.logo-item span {
+			font-family:Georgia,'Times New Roman',serif;font-size:0.85rem;font-weight:700;color:var(--text-muted);white-space:nowrap;letter-spacing:0.5px;opacity:0.55;transition:opacity 0.3s;
+		}
+		.logo-item span:hover{opacity:1}
+		@keyframes marquee {
+			0%{transform:translateX(0)}
+			100%{transform:translateX(-50%)}
+		}
+
+		.btn {
+			padding: 0.75rem 2rem;
+			border-radius: 6px;
+			font-size: 0.9rem;
+			font-weight: 600;
+			text-decoration: none;
+			cursor: pointer;
+			transition: all 0.3s;
+			border: none;
+			letter-spacing: 0.5px;
+		}
+
+		.btn-primary {
+			background: var(--accent);
+			color: var(--white);
+		}
+
+		.btn-primary:hover {
+			background: var(--gold-dark);
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-md);
+		}
+
+		.btn-secondary {
+			border: 1px solid var(--border);
+			background: var(--white);
+			color: var(--text-primary);
+		}
+
+		.btn-secondary:hover {
+			border-color: var(--accent);
+			color: var(--accent);
+		}
+
+		/* Governance Section */
+		.governance-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 2rem;
+			margin-top: 2rem;
+		}
+
+		.card {
+			background: var(--white);
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			padding: 2rem;
+			transition: all 0.25s;
+			box-shadow: var(--shadow-sm);
+		}
+
+		.card:hover {
+			border-color: var(--gold-border);
+			box-shadow: var(--shadow-md);
+			transform: translateY(-2px);
+		}
+
+		/* Card Icon (12.5) */
+		.card-icon {
+			width: 36px;
+			height: 36px;
+			background: var(--gold-soft);
+			border-radius: 8px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 0.8rem;
+		}
+
+		.card-icon svg {
+			width: 18px;
+			height: 18px;
+			stroke: var(--accent);
+			stroke-width: 1.5;
+			fill: none;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.card-title {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.15rem;
+			color: var(--navy);
+			margin-bottom: 0.5rem;
+			font-weight: 700;
+		}
+
+		.card-meta {
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			margin-bottom: 1rem;
+		}
+
+		.card-content {
+			font-size: 0.9rem;
+			color: var(--text-secondary);
+			line-height: 1.7;
+			margin-bottom: 1rem;
+		}
+
+		.card-tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+		}
+
+		/* Tags (12.12) */
+		.tag {
+			display: inline-block;
+			padding: 0.22rem 0.6rem;
+			font-size: 0.7rem;
+			border-radius: 4px;
+			background: var(--bg-section);
+			color: var(--text-secondary);
+			border: 1px solid var(--border-light);
+			margin: 0.15rem;
+			font-weight: 500;
+			letter-spacing: 0.2px;
+		}
+
+		.tag-gold {
+			background: var(--gold-soft);
+			color: var(--gold-dark);
+			border-color: var(--gold-border);
+		}
+
+		/* Board Value Section (12.2) */
+		/* Board Experience Roles */
+		.board-experience {
+			margin-top: 2rem;
+		}
+		.subsection-title {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.2rem;
+			color: var(--navy);
+			font-weight: 700;
+			margin-bottom: 1.2rem;
+		}
+		.board-roles {
+			display: flex;
+			flex-direction: column;
+			gap: 0.6rem;
+		}
+		.board-role {
+			display: flex;
+			align-items: flex-start;
+			gap: 1rem;
+			padding: 1rem 1.2rem;
+			background: var(--white);
+			border: 1px solid var(--border-light);
+			border-radius: 6px;
+			border-left: 3px solid var(--accent);
+			transition: border-color 0.2s;
+		}
+		.board-role:hover {
+			border-left-color: var(--gold-dark);
+		}
+		.board-role.current { border-left-color: var(--gold-dark); }
+		.board-role.advisory { border-left-color: var(--accent); }
+		.board-role-status {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 0.6rem;
+			text-transform: uppercase;
+			letter-spacing: 1.5px;
+			font-weight: 700;
+			color: var(--white);
+			background: var(--accent);
+			padding: 0.2rem 0.6rem;
+			border-radius: 3px;
+			white-space: nowrap;
+			flex-shrink: 0;
+			margin-top: 0.15rem;
+		}
+		.board-role.current .board-role-status { background: var(--gold-dark); }
+		.board-role.advisory .board-role-status { background: var(--navy-light); }
+		.board-role-company {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1rem;
+			font-weight: 700;
+			color: var(--navy);
+			margin-bottom: 0.15rem;
+		}
+		.board-role-detail {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 0.78rem;
+			color: var(--text-secondary);
+			font-weight: 500;
+			margin-bottom: 0.2rem;
+		}
+		.board-role-context {
+			font-size: 0.82rem;
+			color: var(--text-muted);
+			line-height: 1.5;
+		}
+
+		/* Value Metrics Grid */
+		.value-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 0.8rem;
+			margin-top: 1rem;
+		}
+
+		.value-card {
+			text-align: left;
+			padding: 1.1rem 1.2rem;
+			background: var(--white);
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			transition: all 0.25s;
+		}
+
+		.value-card:hover {
+			border-color: var(--gold-border);
+			box-shadow: var(--shadow-sm);
+		}
+
+		.value-num {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.5rem;
+			color: var(--gold-dark);
+			font-weight: 700;
+			margin-bottom: 0.1rem;
+			line-height: 1.1;
+		}
+
+		.value-label {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 0.72rem;
+			color: var(--text-primary);
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			margin-bottom: 0.35rem;
+		}
+
+		.value-desc {
+			font-size: 0.8rem;
+			color: var(--text-secondary);
+			line-height: 1.55;
+		}
+
+		/* Quote Card (12.3) */
+		.quote-card {
+			margin-top: 2rem;
+			padding: 1.8rem 2rem;
+			text-align: center;
+			background: var(--accent-light);
+			border: 1px solid var(--gold-border);
+			border-radius: 10px;
+			border-left: 3px solid var(--accent);
+		}
+
+		.quote-card p {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1rem;
+			color: var(--text-secondary);
+			font-style: italic;
+			max-width: 680px;
+			margin: 0 auto;
+			line-height: 1.75;
+		}
+
+		/* Track Record / Case Studies */
+		.case-item {
+			margin-bottom: 2.5rem;
+		}
+
+		.case-tabs {
+			display: flex;
+			gap: 0.35rem;
+			flex-wrap: wrap;
+			margin-bottom: 1.5rem;
+		}
+
+		.case-tab {
+			padding: 0.45rem 1rem;
+			font-size: 0.78rem;
+			border-radius: 6px;
+			background: var(--off-white);
+			border: 1px solid var(--border);
+			color: var(--text-secondary);
+			cursor: pointer;
+			transition: all 0.2s;
+			white-space: nowrap;
+			font-weight: 500;
+		}
+
+		.case-tab:hover {
+			border-color: var(--gold-border);
+			color: var(--text-primary);
+		}
+
+		.case-tab.active {
+			background: var(--gold-dark);
+			border-color: var(--gold-dark);
+			color: var(--white);
+		}
+
+		.case-header {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.25rem;
+			color: var(--navy);
+			margin-bottom: 1rem;
+			font-weight: 700;
+		}
+
+		.case-meta {
+			display: flex;
+			gap: 2.5rem;
+			margin-bottom: 1.5rem;
+			flex-wrap: wrap;
+		}
+
+		.case-meta-item {
+			font-size: 0.8rem;
+		}
+
+		.case-meta-label {
+			color: var(--text-muted);
+			text-transform: uppercase;
+			letter-spacing: 1.2px;
+			font-size: 0.6rem;
+			margin-bottom: 0.15rem;
+			font-weight: 600;
+		}
+
+		.case-meta-val {
+			color: var(--text-primary);
+			font-weight: 600;
+		}
+
+		.case-metrics {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+			gap: 0.75rem;
+			margin-bottom: 1.5rem;
+		}
+
+		.metric-card {
+			background: var(--accent-pale);
+			border: 1px solid var(--gold-border);
+			border-radius: 8px;
+			padding: 1rem;
+			text-align: center;
+		}
+
+		.metric-num {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.5rem;
+			color: var(--gold-dark);
+			font-weight: 700;
+		}
+
+		.metric-label {
+			font-size: 0.7rem;
+			color: var(--text-muted);
+			margin-top: 0.15rem;
+			font-weight: 500;
+			letter-spacing: 0.3px;
+		}
+
+		.case-bullets {
+			list-style: none;
+			padding: 0;
+		}
+
+		.case-bullets li {
+			position: relative;
+			padding-left: 1rem;
+			margin-bottom: 0.55rem;
+			font-size: 0.85rem;
+			color: var(--text-secondary);
+			line-height: 1.6;
+		}
+
+		.case-bullets li::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 0.55rem;
+			width: 5px;
+			height: 5px;
+			border-radius: 50%;
+			background: var(--accent);
+		}
+
+		/* Scale Bar (12.4) */
+		.scale-bar {
+			position: relative;
+			margin: 3rem 0 2rem;
+			padding: 2.5rem 0;
+		}
+
+		.scale-track {
+			height: 2px;
+			background: linear-gradient(to right, var(--border), var(--accent));
+			border-radius: 2px;
+			position: relative;
+		}
+
+		.scale-point {
+			position: absolute;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			background: var(--accent);
+			border: 3px solid var(--white);
+			box-shadow: 0 0 0 1px var(--accent);
+			cursor: pointer;
+			transition: all 0.3s;
+			z-index: 2;
+		}
+
+		.scale-point:hover {
+			transform: translate(-50%, -50%) scale(1.3);
+			box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(74, 111, 165, 0.3);
+		}
+
+		.scale-label-top {
+			position: absolute;
+			bottom: calc(100% + 10px);
+			left: 50%;
+			transform: translateX(-50%);
+			font-size: 0.65rem;
+			color: var(--gold-dark);
+			white-space: nowrap;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.scale-label-bottom {
+			position: absolute;
+			top: calc(100% + 8px);
+			left: 50%;
+			transform: translateX(-50%);
+			font-size: 0.7rem;
+			color: var(--text-muted);
+			white-space: nowrap;
+			font-weight: 500;
+		}
+
+		/* Scale Cards */
+		.scale-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+		.scale-val{font-family:Georgia,'Times New Roman',serif;font-size:1.2rem;color:var(--gold-dark);margin-bottom:0.4rem;font-weight:700}
+		.scale-card-text{font-size:0.8rem;color:var(--text-secondary);line-height:1.6}
+
+		/* Global Reach / Map Cards */
+		/* Region Cards */
+		.region-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 1.2rem;
+			margin-top: 2rem;
+		}
+		.region-card {
+			background: var(--white);
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			padding: 1.4rem;
+			transition: border-color 0.2s;
+		}
+		.region-card:hover {
+			border-color: var(--gold-border);
+		}
+		.region-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			margin-bottom: 1rem;
+			padding-bottom: 0.8rem;
+			border-bottom: 1px solid var(--border-light);
+		}
+		.region-name {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.1rem;
+			font-weight: 700;
+			color: var(--navy);
+		}
+		.region-tenure {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 0.65rem;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			color: var(--accent);
+			font-weight: 600;
+		}
+		.region-roles {
+			display: flex;
+			flex-direction: column;
+			gap: 0.8rem;
+			margin-bottom: 1rem;
+		}
+		.region-role-item {
+			display: flex;
+			flex-direction: column;
+			gap: 0.2rem;
+		}
+		.region-company {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 0.8rem;
+			font-weight: 700;
+			color: var(--gold-dark);
+		}
+		.region-achievement {
+			font-size: 0.82rem;
+			color: var(--text-secondary);
+			line-height: 1.55;
+		}
+		.region-tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+			padding-top: 0.8rem;
+			border-top: 1px solid var(--border-light);
+		}
+
+		/* Global Insight Bar */
+		.global-insight {
+			margin-top: 2.5rem;
+			padding: 1.5rem;
+			background: var(--white);
+			border: 1px solid var(--border);
+			border-radius: 6px;
+		}
+		.global-insight-title {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1rem;
+			font-weight: 700;
+			color: var(--navy);
+			margin-bottom: 1rem;
+		}
+		.global-insight-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 1.5rem;
+		}
+		.global-insight-item {
+			text-align: center;
+		}
+		.global-insight-num {
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.6rem;
+			color: var(--gold-dark);
+			font-weight: 700;
+			line-height: 1;
+			margin-bottom: 0.4rem;
+		}
+		.global-insight-label {
+			font-size: 0.75rem;
+			color: var(--text-secondary);
+			line-height: 1.5;
+		}
+
+		/* Awards Section */
+		.awards-grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 1rem;
+			margin-top: 1.5rem;
+		}
+
+		.award-card {
+			background: var(--white);
+			border: 1px solid var(--border-light);
+			border-radius: 8px;
+			padding: 1.2rem 1.4rem;
+			transition: box-shadow 0.2s ease;
+		}
+
+		.award-card:hover {
+			box-shadow: var(--shadow-md);
+		}
+
+		.award-year {
+			font-size: 0.65rem;
+			color: var(--gold-dark);
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 0.3rem;
+		}
+
+		.award-name {
+			font-size: 0.95rem;
+			color: var(--navy);
+			font-weight: 700;
+			line-height: 1.4;
+		}
+
+		.award-context {
+			font-size: 0.82rem;
+			color: var(--text-secondary);
+			margin-top: 0.25rem;
+			line-height: 1.5;
+		}
+
+		.award-link {
+			display: inline-block;
+			margin-top: 0.4rem;
+			font-size: 0.75rem;
+			color: var(--accent);
+			text-decoration: none;
+			font-weight: 600;
+		}
+
+		.award-link:hover {
+			text-decoration: underline;
+		}
+
+		.media-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1rem;
+			margin-top: 1.5rem;
+		}
+
+		.media-card {
+			background: var(--white);
+			border: 1px solid var(--border-light);
+			border-radius: 8px;
+			padding: 1.1rem 1.2rem;
+			text-decoration: none;
+			color: inherit;
+			transition: box-shadow 0.2s ease, border-color 0.2s ease;
+			display: block;
+		}
+
+		.media-card:hover {
+			box-shadow: var(--shadow-md);
+			border-color: var(--accent);
+		}
+
+		.media-source {
+			font-size: 0.6rem;
+			color: var(--text-muted);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			font-weight: 700;
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		}
+
+		.media-title {
+			font-size: 0.88rem;
+			color: var(--navy);
+			font-weight: 700;
+			margin-top: 0.3rem;
+			line-height: 1.4;
+		}
+
+		.media-year {
+			font-size: 0.72rem;
+			color: var(--text-muted);
+			margin-top: 0.25rem;
+		}
+
+		.edu-compact {
+			display: flex;
+			gap: 2rem;
+			margin-top: 1.5rem;
+			flex-wrap: wrap;
+		}
+
+		.edu-compact-item {
+			flex: 1;
+			min-width: 220px;
+			border-left: 2px solid var(--accent);
+			padding-left: 1rem;
+		}
+
+		.edu-compact-degree {
+			font-size: 0.9rem;
+			color: var(--navy);
+			font-weight: 700;
+		}
+
+		.edu-compact-school {
+			font-size: 0.8rem;
+			color: var(--text-secondary);
+			margin-top: 0.15rem;
+		}
+
+		@media (max-width: 768px) {
+			.media-grid {
+				grid-template-columns: 1fr;
+			}
+			.edu-compact {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+
+		/* Advisory Section */
+		.advisory-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 2rem;
+			margin-top: 2rem;
+		}
+
+		/* Contact Section */
+		.contact-links {
+			display: flex;
+			gap: 1rem;
+			flex-wrap: wrap;
+			margin-top: 2rem;
+		}
+
+		.contact-btn {
+			padding: 0.75rem 1.5rem;
+			border: 1px solid var(--border);
+			background: var(--white);
+			color: var(--text-primary);
+			text-decoration: none;
+			border-radius: 6px;
+			font-size: 0.9rem;
+			font-weight: 600;
+			transition: all 0.2s;
+			cursor: pointer;
+		}
+
+		.contact-btn:hover {
+			border-color: var(--accent);
+			color: var(--accent);
+		}
+
+		/* Footer */
+		footer {
+			background: var(--navy);
+			color: var(--white);
+			text-align: center;
+			padding: 2rem;
+			font-size: 0.85rem;
+			border-top: 1px solid var(--border);
+		}
+
+		/* Responsive */
+		@media (max-width: 768px) {
+			nav {
+				padding: 0.7rem 1rem;
+			}
+
+			.governance-grid,
+			.advisory-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.value-grid {
+				grid-template-columns: 1fr 1fr;
+			}
+
+			.board-role {
+				flex-direction: column;
+				gap: 0.5rem;
+			}
+			.board-role-status {
+				align-self: flex-start;
+			}
+
+			.region-grid {
+				grid-template-columns: 1fr;
+			}
+			.region-header {
+				flex-direction: column;
+				gap: 0.3rem;
+			}
+			.global-insight-grid {
+				grid-template-columns: 1fr;
+				gap: 1rem;
+			}
+
+			.scale-cards {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			.nav-container {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 0.5rem;
+			}
+
+			.nav-brand {
+				white-space: nowrap;
+				font-size: 1rem;
+			}
+
+			.nav-links {
+				gap: 0;
+				width: 100%;
+				padding-left: 0;
+			}
+
+			.hero-content { max-width: 100%; padding: 0 0.5rem; }
+			.hero-pretitle-label { font-size: 0.6rem; letter-spacing: 2px; }
+			.hero-name { font-size: 2.2rem; }
+			.hero-tagline { font-size: 0.95rem; }
+			.hero-summary { font-size: 0.9rem; max-width: 100%; }
+			.hero-stats {
+				grid-template-columns: repeat(2, 1fr);
+			}
+			.hero-stat { padding: 1.2rem 0.8rem; }
+			.hero-stat:nth-child(2) { border-right: none }
+			.hero-stat:nth-child(1), .hero-stat:nth-child(2) { border-bottom: 1px solid var(--gold-border) }
+			.hero-stat-num { font-size: 1.4rem }
+			.hero-stat-label { font-size: 0.55rem; }
+			.hero-contact { flex-direction: column; gap: 0.4rem }
+			.hero-cta { flex-direction: column; gap: 0.8rem; align-items: center; }
+			.btn { width: 100%; max-width: 280px; text-align: center; }
+			.logo-marquee-wrap { margin-top: 1.5rem; }
+			.logo-item img { height: 24px; max-width: 60px }
+			.logo-item { padding: 0 1.5rem }
+			.scale-cards { grid-template-columns: 1fr }
+
+			.section-title {
+				font-size: 1.5rem;
+			}
+
+			.case-metrics {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			.case-tabs {
+				overflow-x: auto;
+				-ms-overflow-style: none;
+				scrollbar-width: none;
+			}
+
+			.case-tabs::-webkit-scrollbar {
+				display: none;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- Navigation -->
+	<nav>
+		<div class="nav-container">
+			<span class="nav-brand">Brian <span>Fitzpatrick</span></span>
+			<ul class="nav-links">
+				<li><a onclick="showSection('home'); return false;">Overview</a></li>
+				<li><a onclick="showSection('board-value'); return false;">Board Value</a></li>
+				<li><a onclick="showSection('track-record'); return false;">Track Record</a></li>
+				<li><a onclick="showSection('advisory'); return false;">Advisory</a></li>
+				<li><a onclick="showSection('global-reach'); return false;">Global Reach</a></li>
+					<li><a onclick="showSection('awards'); return false;">Awards</a></li>
+				<li><a href="https://www.linkedin.com/in/brian-fitzpatrick-bb390435" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.4rem;">
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+					LinkedIn</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<!-- Hero Section -->
+	<section id="home" class="section hero visible">
+		<div class="hero-content">
+			<div class="hero-pretitle-label">BOARD DIRECTOR &amp; STRATEGIC ADVISOR</div>
+			<h1 class="hero-name">Brian Fitzpatrick</h1>
+			<p class="hero-tagline">Ran Vodafone, BT and Frontier. Now governing $20B+ from the boardroom.</p>
+			<p class="hero-summary">Six board seats across three continents. Trusted by Stonepeak, Macquarie, and AustralianSuper to protect and grow their most significant digital infrastructure investments.</p>
+
+			<!-- Logo Marquee -->
+			<div class="logo-marquee-wrap">
+				<div class="logo-marquee-label">Executive &amp; Board Experience</div>
+				<div class="logo-track">
+					<div class="logo-item"><img src="https://logo.clearbit.com/vodafone.com" alt="Vodafone" onerror="this.outerHTML='<span>VODAFONE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/bt.com" alt="BT Group" onerror="this.outerHTML='<span>BT GROUP</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/frontier.com" alt="Frontier" onerror="this.outerHTML='<span>FRONTIER</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/teleglobe.com" alt="Teleglobe" onerror="this.outerHTML='<span>TELEGLOBE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/ciriontechnologies.com" alt="Cirion" onerror="this.outerHTML='<span>CIRION</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/jtglobal.com" alt="JT Group" onerror="this.outerHTML='<span>JT GROUP</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/verne.com" alt="Verne Global" onerror="this.outerHTML='<span>VERNE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/aquacomms.com" alt="Aqua Comms" onerror="this.outerHTML='<span>AQUA COMMS</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/globalcloudxchange.com" alt="FLAG / GCX" onerror="this.outerHTML='<span>FLAG / GCX</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/arkdatacentres.co.uk" alt="Ark Data Centres" onerror="this.outerHTML='<span>ARK DATA CENTRES</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/macquarie.com" alt="Macquarie" onerror="this.outerHTML='<span>MACQUARIE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/australiansuper.com" alt="AustralianSuper" onerror="this.outerHTML='<span>AUSTRALIANSUPER</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/gabrieladvisors.com" alt="Gabriel Advisors" onerror="this.outerHTML='<span>GABRIEL ADVISORS</span>'"></div>
+					<!-- Duplicate set for seamless loop -->
+					<div class="logo-item"><img src="https://logo.clearbit.com/vodafone.com" alt="Vodafone" onerror="this.outerHTML='<span>VODAFONE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/bt.com" alt="BT Group" onerror="this.outerHTML='<span>BT GROUP</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/frontier.com" alt="Frontier" onerror="this.outerHTML='<span>FRONTIER</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/teleglobe.com" alt="Teleglobe" onerror="this.outerHTML='<span>TELEGLOBE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/ciriontechnologies.com" alt="Cirion" onerror="this.outerHTML='<span>CIRION</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/jtglobal.com" alt="JT Group" onerror="this.outerHTML='<span>JT GROUP</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/verne.com" alt="Verne Global" onerror="this.outerHTML='<span>VERNE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/aquacomms.com" alt="Aqua Comms" onerror="this.outerHTML='<span>AQUA COMMS</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/globalcloudxchange.com" alt="FLAG / GCX" onerror="this.outerHTML='<span>FLAG / GCX</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/arkdatacentres.co.uk" alt="Ark Data Centres" onerror="this.outerHTML='<span>ARK DATA CENTRES</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/macquarie.com" alt="Macquarie" onerror="this.outerHTML='<span>MACQUARIE</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/australiansuper.com" alt="AustralianSuper" onerror="this.outerHTML='<span>AUSTRALIANSUPER</span>'"></div>
+					<div class="logo-item"><img src="https://logo.clearbit.com/gabrieladvisors.com" alt="Gabriel Advisors" onerror="this.outerHTML='<span>GABRIEL ADVISORS</span>'"></div>
+				</div>
+			</div>
+
+			<div class="hero-stats">
+				<div class="hero-stat">
+					<div class="hero-stat-num">$8B+</div>
+					<div class="hero-stat-label">P&amp;L Governed at CEO Level</div>
+				</div>
+				<div class="hero-stat">
+					<div class="hero-stat-num">$20B+</div>
+					<div class="hero-stat-label">Infrastructure Under Board Oversight</div>
+				</div>
+				<div class="hero-stat">
+					<div class="hero-stat-num">5</div>
+					<div class="hero-stat-label">PE Firms Trusted Him on Their Boards</div>
+				</div>
+				<div class="hero-stat">
+					<div class="hero-stat-num">$512M</div>
+					<div class="hero-stat-label">Turnaround Exit He Helped Deliver</div>
+				</div>
+			</div>
+
+			<div class="hero-cta">
+				<button class="btn btn-primary" onclick="showSection('board-value'); return false;">Board Value</button>
+				<button class="btn btn-secondary" onclick="showSection('track-record'); return false;">Track Record</button>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Board Value Section (merged) -->
+	<section id="board-value" class="section board-value">
+		<div class="section-container">
+			<div class="gold-line"></div>
+			<div class="section-label">BOARD VALUE</div>
+			<h2 class="section-title">The Operating Executive in the Boardroom</h2>
+			<p class="section-subtitle">Most NEDs bring governance experience. Brian brings that plus three decades of actually running the businesses boards are meant to oversee. A perspective that changes the quality of every question asked.</p>
+
+			<!-- Value Metrics -->
+			<h3 class="subsection-title">Why Boards Choose Brian</h3>
+			<div class="value-grid">
+				<div class="value-card">
+					<div class="value-num">$20B+</div>
+					<div class="value-label">Infrastructure Governed</div>
+					<div class="value-desc">Combined enterprise value of businesses governed as NED, from Vodafone's carrier platform to Cirion's Latin American network.</div>
+				</div>
+
+				<div class="value-card">
+					<div class="value-num">5</div>
+					<div class="value-label">PE Firms Trusted</div>
+					<div class="value-desc">Stonepeak, AustralianSuper, Ardian, Elliott, and 3i Infrastructure have all placed Brian on boards or retained him as advisor.</div>
+				</div>
+
+				<div class="value-card">
+					<div class="value-num">$512M</div>
+					<div class="value-label">Turnaround Exit</div>
+					<div class="value-desc">Guided FLAG/GCX from post-bankruptcy distress to a $512M sale to 3i Infrastructure as Chairman of Remuneration.</div>
+				</div>
+
+				<div class="value-card">
+					<div class="value-num">3</div>
+					<div class="value-label">Continents Governed</div>
+					<div class="value-desc">Board oversight spanning North America, Europe, and Latin America with fluency in cross-border regulatory complexity.</div>
+				</div>
+
+				<div class="value-card">
+					<div class="value-num">#1</div>
+					<div class="value-label">Employee Engagement</div>
+					<div class="value-desc">Highest engagement scores of any operating unit in Vodafone Group worldwide. Understands what drives performance.</div>
+				</div>
+
+				<div class="value-card">
+					<div class="value-num">350%</div>
+					<div class="value-label">Revenue Transformation</div>
+					<div class="value-desc">Grew BT Wholesale revenue 350% while reducing headcount 45%. Knows how to challenge management on efficiency.</div>
+				</div>
+			</div>
+
+			<div class="quote-card">
+				<p>"The measure of a board director isn't the meetings attended. It's the value protected when no one's watching. Every board I've served has exited stronger, more valuable, and better governed than when I arrived."</p>
+			</div>
+
+			<!-- Board Experience Timeline -->
+			<div class="board-experience" style="margin-top:3rem;">
+				<h3 class="subsection-title">Board &amp; Advisory Experience</h3>
+				<div class="board-roles">
+					<div class="board-role current">
+						<div class="board-role-status">Current</div>
+						<div class="board-role-body">
+							<div class="board-role-company">Cirion Technologies <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem;">2022 to Present</span></div>
+							<div class="board-role-detail">Independent Non-Executive Director &amp; Audit Committee Chair</div>
+							<div class="board-role-context">$2.7B subsea and terrestrial fiber platform serving Latin America. PE-backed by Stonepeak.</div>
+						</div>
+					</div>
+					<div class="board-role current">
+						<div class="board-role-status">Current</div>
+						<div class="board-role-body">
+							<div class="board-role-company">JT Group <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem;">2025 to Present</span></div>
+							<div class="board-role-detail">Independent Non-Executive Director</div>
+							<div class="board-role-context">Channel Islands telecommunications provider. PE-backed by Macquarie and AustralianSuper.</div>
+						</div>
+					</div>
+					<div class="board-role past">
+						<div class="board-role-status">Past</div>
+						<div class="board-role-body">
+							<div class="board-role-company">FLAG / Global Cloud Xchange <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem;">2015 to 2020</span></div>
+							<div class="board-role-detail">NED &amp; Chairman of Remuneration Committee</div>
+							<div class="board-role-context">Joined post-bankruptcy. Guided $512M exit to 3i Infrastructure.</div>
+						</div>
+					</div>
+					<div class="board-role past">
+						<div class="board-role-status">Past</div>
+						<div class="board-role-body">
+							<div class="board-role-company">Verne Global <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem;">2020 to 2022</span></div>
+							<div class="board-role-detail">Independent Non-Executive Director</div>
+							<div class="board-role-context">Icelandic hyperscale data center platform.</div>
+						</div>
+					</div>
+					<div class="board-role past">
+						<div class="board-role-status">Past</div>
+						<div class="board-role-body">
+							<div class="board-role-company">Ark Data Centres <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem;">2019 to 2022</span></div>
+							<div class="board-role-detail">Independent Non-Executive Director</div>
+							<div class="board-role-context">UK enterprise data center business.</div>
+						</div>
+					</div>
+					<div class="board-role past">
+						<div class="board-role-status">Past</div>
+						<div class="board-role-body">
+							<div class="board-role-company">Aqua Comms <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem;">2018 to 2021</span></div>
+							<div class="board-role-detail">Independent Non-Executive Director</div>
+							<div class="board-role-context">Transatlantic subsea fiber operator. Ireland.</div>
+						</div>
+					</div>
+					<div class="board-role advisory">
+						<div class="board-role-status">Advisory</div>
+						<div class="board-role-body">
+							<div class="board-role-company">Stonepeak, AustralianSuper, Ardian, Elliott Management <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem;">2020 to Present</span></div>
+							<div class="board-role-detail">Strategic Advisor to PE &amp; Institutional Investors</div>
+							<div class="board-role-context">Transaction advisory, operational due diligence, and capital deployment across $2B+ in global infrastructure portfolios.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Track Record Section -->
+	<section id="track-record" class="section track-record">
+		<div class="section-container">
+			<div class="gold-line"></div>
+			<div class="section-label">EXECUTIVE TRACK RECORD</div>
+			<h2 class="section-title">From Co-Founder to $8B+ Enterprise</h2>
+			<p class="section-subtitle">The rare executive who has built from scratch, scaled to billions, transformed underperformers, and guided distressed assets to premium exits. Four chapters, four fundamentally different playbooks.</p>
+
+			<div class="scale-bar">
+				<div class="scale-track">
+					<div class="scale-point" style="left:8%"><div class="scale-label-top">$3.5B Revenue</div><div class="scale-label-bottom">Frontier Carrier</div></div>
+					<div class="scale-point" style="left:28%"><div class="scale-label-top">$239M Sale</div><div class="scale-label-bottom">Teleglobe to Tata</div></div>
+					<div class="scale-point" style="left:50%"><div class="scale-label-top">$8B+ Revenue</div><div class="scale-label-bottom">BT Wholesale</div></div>
+					<div class="scale-point" style="left:72%"><div class="scale-label-top">$512M Exit</div><div class="scale-label-bottom">FLAG/GCX to 3i</div></div>
+					<div class="scale-point" style="left:93%"><div class="scale-label-top">$2.7B Platform</div><div class="scale-label-bottom">Cirion LatAm</div></div>
+				</div>
+			</div>
+
+			<!-- Scale Archetype Cards -->
+			<div style="margin-top:4rem" class="scale-cards">
+				<div class="card" style="text-align:center">
+					<div class="scale-val">Builder</div>
+					<p class="scale-card-text">Co-founded Frontier Carrier Services from scratch, growing to $3.5B revenue as one of the original 14 team members. Built the playbook for competitive long-distance in the US.</p>
+				</div>
+				<div class="card" style="text-align:center">
+					<div class="scale-val">Transformer</div>
+					<p class="scale-card-text">Reshaped BT Wholesale from a reactive legacy provider into the Group's most valuable operating unit, reducing headcount 45% while growing revenue 350%.</p>
+				</div>
+				<div class="card" style="text-align:center">
+					<div class="scale-val">Turnaround</div>
+					<p class="scale-card-text">Joined FLAG/GCX board post-bankruptcy. Led strategic repositioning and guided the $512M exit to 3i Infrastructure, turning distress into premium valuation.</p>
+				</div>
+				<div class="card" style="text-align:center">
+					<div class="scale-val">PE Advisor</div>
+					<p class="scale-card-text">Trusted by Stonepeak, AustralianSuper, Ardian, Elliott, and 3i across multi-billion-dollar infrastructure transactions. The operator PE firms call first.</p>
+				</div>
+			</div>
+
+			<!-- Case Studies -->
+			<h3 class="subsection-title" style="margin-top:3.5rem;">The Full Story</h3>
+			<div class="case-item">
+				<div class="card" style="padding:2rem">
+					<h3 class="case-header">Building the World's Largest Digital Carrier Platform</h3>
+
+					<div class="case-meta">
+						<div class="case-meta-item">
+							<div class="case-meta-label">Company</div>
+							<div class="case-meta-val">Vodafone Group</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Role</div>
+							<div class="case-meta-val">Chief Executive Officer</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Period</div>
+							<div class="case-meta-val">2015-2019</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Scale</div>
+							<div class="case-meta-val">$3.5B+ Revenue, 30+ Countries</div>
+						</div>
+					</div>
+
+					<div class="case-metrics">
+						<div class="metric-card">
+							<div class="metric-num">350%</div>
+							<div class="metric-label">Revenue Growth</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">45%</div>
+							<div class="metric-label">Headcount Reduction</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">#1</div>
+							<div class="metric-label">Employee Engagement</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">30+</div>
+							<div class="metric-label">Market Coverage</div>
+						</div>
+					</div>
+
+					<ul class="case-bullets">
+						<li>Repositioned a legacy voice carrier as the digital infrastructure backbone for Vodafone Group's consumer and enterprise operations across EMEA.</li>
+						<li>Built a world-class, data-driven engineering culture while tripling revenue and improving EBITDA margins by 280 basis points.</li>
+						<li>Achieved the highest employee engagement scores in Vodafone Group globally, proving that efficiency and culture aren't tradeoffs.</li>
+						<li>Led the strategic transition from legacy telco economics to modern cloud-native delivery, winning contracts with AWS, Microsoft, and Google.</li>
+						<li>Exited as the most profitable, highest-growth operating unit in the Group, setting the template for Vodafone's digital infrastructure transformation.</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="case-item">
+				<div class="card" style="padding:2rem">
+					<h3 class="case-header">Transforming an $8B Business from the Inside Out</h3>
+
+					<div class="case-meta">
+						<div class="case-meta-item">
+							<div class="case-meta-label">Company</div>
+							<div class="case-meta-val">BT Wholesale</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Role</div>
+							<div class="case-meta-val">Chief Executive Officer</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Period</div>
+							<div class="case-meta-val">2005-2015</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Scale</div>
+							<div class="case-meta-val">$8B+ Revenue, 4,000+ Employees</div>
+						</div>
+					</div>
+
+					<div class="case-metrics">
+						<div class="metric-card">
+							<div class="metric-num">£3.2B</div>
+							<div class="metric-label">Revenue at Exit</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">92%</div>
+							<div class="metric-label">Customer Satisfaction</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">$2.1B</div>
+							<div class="metric-label">EBITDA Generated</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">15</div>
+							<div class="metric-label">Awards Won</div>
+						</div>
+					</div>
+
+					<ul class="case-bullets">
+						<li>Inherited a legacy wholesale carrier facing commoditization and margin compression; transformed it into BT's crown jewel.</li>
+						<li>Built a premium customer operations platform serving some of the UK's largest enterprises, winning outsourcing contracts from competitors.</li>
+						<li>Established BT Wholesale as the infrastructure backbone for the BT retail network, creating unprecedented strategic value.</li>
+						<li>Developed a culture of continuous operational improvement that drove cost per unit down 40% while raising quality scores by 23%.</li>
+						<li>Generated £3.2B in cumulative EBITDA and delivered shareholder value that made BT Wholesale the Group's most valuable operating unit per pound of revenue.</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="case-item">
+				<div class="card" style="padding:2rem">
+					<h3 class="case-header">Positioning a Global Asset for $239M Strategic Sale</h3>
+
+					<div class="case-meta">
+						<div class="case-meta-item">
+							<div class="case-meta-label">Company</div>
+							<div class="case-meta-val">Teleglobe Communications</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Role</div>
+							<div class="case-meta-val">Vice President Operations &amp; Strategy</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Period</div>
+							<div class="case-meta-val">1999-2005</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Exit</div>
+							<div class="case-meta-val">Strategic sale to Tata Communications</div>
+						</div>
+					</div>
+
+					<div class="case-metrics">
+						<div class="metric-card">
+							<div class="metric-num">$239M</div>
+							<div class="metric-label">Sale Price</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">150+</div>
+							<div class="metric-label">Countries Served</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">3.4x</div>
+							<div class="metric-label">Margin Expansion</div>
+						</div>
+					</div>
+
+					<ul class="case-bullets">
+						<li>Positioned Canada's leading international voice carrier as the strategic backbone for Tata Communications' global expansion.</li>
+						<li>Restructured the operation from 23 regional centers to a unified, leveraged platform, improving both cost and quality metrics.</li>
+						<li>Built deep relationships with tier-1 carriers, established Teleglobe as the premium routing partner for bandwidth-intensive applications.</li>
+						<li>Prepared the business for acquisition through operational improvements and strategic positioning that commanded a premium valuation.</li>
+						<li>Executed a successful transition to Tata, ensuring continuity and value realization for all stakeholders.</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="case-item">
+				<div class="card" style="padding:2rem">
+					<h3 class="case-header">Co-founding a $3.5B Division from Day One</h3>
+
+					<div class="case-meta">
+						<div class="case-meta-item">
+							<div class="case-meta-label">Company</div>
+							<div class="case-meta-val">Frontier Communications</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Role</div>
+							<div class="case-meta-val">Senior Vice President &amp; Co-Founder</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Period</div>
+							<div class="case-meta-val">1994-1999</div>
+						</div>
+						<div class="case-meta-item">
+							<div class="case-meta-label">Scale</div>
+							<div class="case-meta-val">$3.5B Division, 12 US Markets</div>
+						</div>
+					</div>
+
+					<div class="case-metrics">
+						<div class="metric-card">
+							<div class="metric-num">$3.5B</div>
+							<div class="metric-label">Revenue at Exit</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">12</div>
+							<div class="metric-label">Active Markets</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-num">5.2x</div>
+							<div class="metric-label">Valuation Growth</div>
+						</div>
+					</div>
+
+					<ul class="case-bullets">
+						<li>Built Frontier Carrier from a greenfield operation into the 4th largest competitive carrier in the United States, all within 5 years.</li>
+						<li>Established operations in 12 markets, built relationships with 50+ wholesale customers, and created a go-to-market playbook that competitors still study.</li>
+						<li>Scaled the business from startup to $3.5B in revenue while maintaining profitability, a rare achievement in the high-growth carrier space.</li>
+						<li>Proved that operators focused on service quality and customer outcome could win against larger, incumbent carriers.</li>
+						<li>Built the foundation for Frontier's ascent as a major independent carrier, a company that later pioneered fiber-to-the-home deployment nationwide.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Advisory Section -->
+	<section id="advisory" class="section advisory">
+		<div class="section-container">
+			<div class="gold-line"></div>
+			<div class="section-label">STRATEGIC ADVISORY</div>
+			<h2 class="section-title">Trusted by the Investors Behind the Infrastructure</h2>
+			<p class="section-subtitle">When PE firms need an operator's perspective on multi-billion-dollar infrastructure transactions, Brian is the call they make.</p>
+
+			<div class="advisory-grid">
+				<div class="card">
+					<h3 class="card-title">Stonepeak Capital Partners</h3>
+					<p class="card-meta">Infrastructure Investment Advisory</p>
+					<div class="card-content">
+						<p>Supported $2B+ capital deployment across fiber, subsea connectivity, and data center platforms. Due diligence on 8+ major acquisition targets. Advised on operational playbooks for portfolio companies including Segra, Uniti, and American Teleconferencing.</p>
+					</div>
+					<div class="card-tags">
+						<span class="tag tag-gold">M&amp;A Due Diligence</span>
+						<span class="tag tag-gold">Operational Planning</span>
+						<span class="tag tag-gold">PE Advisory</span>
+					</div>
+				</div>
+
+				<div class="card">
+					<h3 class="card-title">AustralianSuper, Ardian, Elliott Management, 3i Infrastructure</h3>
+					<p class="card-meta">Transaction &amp; Portfolio Advisory</p>
+					<div class="card-content">
+						<p>Provided operational and strategic perspectives on infrastructure acquisitions, valuations, and turnaround opportunities. Advised on post-acquisition operational transformation for portfolio companies across EMEA, Americas, and APAC.</p>
+					</div>
+					<div class="card-tags">
+						<span class="tag tag-gold">Portfolio Strategy</span>
+						<span class="tag tag-gold">Valuation</span>
+						<span class="tag tag-gold">Restructuring</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Global Reach Section -->
+	<section id="global-reach" class="section global-reach">
+		<div class="section-container">
+			<div class="gold-line"></div>
+			<div class="section-label">GLOBAL REACH</div>
+			<h2 class="section-title">50+ Countries. The Complexity That Comes With Them.</h2>
+			<p class="section-subtitle">Global reach isn't about passport stamps. It's about navigating the regulatory, cultural, and commercial complexity that determines whether infrastructure investments succeed or fail across borders.</p>
+
+			<!-- Region Cards -->
+			<div class="region-grid">
+				<div class="region-card">
+					<div class="region-header">
+						<div class="region-name">North America</div>
+						<div class="region-tenure">15+ years operating</div>
+					</div>
+					<div class="region-roles">
+						<div class="region-role-item">
+							<span class="region-company">Frontier Communications</span>
+							<span class="region-achievement">Built carrier division from zero to $3.5B revenue. Co-founded the business that became the 4th largest competitive carrier in the US.</span>
+						</div>
+						<div class="region-role-item">
+							<span class="region-company">Teleglobe (Montreal)</span>
+							<span class="region-achievement">Led international voice operations for one of the world's largest carriers. Navigated cross-border regulatory complexity across 50+ country interconnections.</span>
+						</div>
+					</div>
+					<div class="region-tags">
+						<span class="tag tag-gold">FCC Regulatory</span>
+						<span class="tag tag-gold">Greenfield Build</span>
+						<span class="tag tag-gold">IPO Readiness</span>
+					</div>
+				</div>
+
+				<div class="region-card">
+					<div class="region-header">
+						<div class="region-name">Europe</div>
+						<div class="region-tenure">15+ years operating &amp; governing</div>
+					</div>
+					<div class="region-roles">
+						<div class="region-role-item">
+							<span class="region-company">BT Group (London)</span>
+							<span class="region-achievement">CEO of BT Wholesale, the Group's $8B+ infrastructure backbone. Transformed a legacy cost center into the most valuable operating unit, growing revenue 350%.</span>
+						</div>
+						<div class="region-role-item">
+							<span class="region-company">Vodafone (Dusseldorf)</span>
+							<span class="region-achievement">CEO of enterprise division across 30+ European markets. Achieved #1 employee engagement scores in the entire Vodafone Group.</span>
+						</div>
+						<div class="region-role-item">
+							<span class="region-company">Board: Verne Global, Ark Data Centres, Aqua Comms, JT Group</span>
+							<span class="region-achievement">NED governance across Iceland, UK, Ireland, and Jersey. Multi-jurisdictional board experience under UK, Irish, and Channel Islands corporate law.</span>
+						</div>
+					</div>
+					<div class="region-tags">
+						<span class="tag tag-gold">Ofcom / BaFin</span>
+						<span class="tag tag-gold">Multi-Jurisdiction</span>
+						<span class="tag tag-gold">PE Governance</span>
+					</div>
+				</div>
+
+				<div class="region-card">
+					<div class="region-header">
+						<div class="region-name">Latin America &amp; Global</div>
+						<div class="region-tenure">Current board governance</div>
+					</div>
+					<div class="region-roles">
+						<div class="region-role-item">
+							<span class="region-company">Cirion Technologies (Buenos Aires)</span>
+							<span class="region-achievement">Sitting NED and Audit Committee Chair for $2.7B subsea and terrestrial fiber platform. Governance of operations across 18 Latin American countries.</span>
+						</div>
+						<div class="region-role-item">
+							<span class="region-company">FLAG / Global Cloud Xchange (Bermuda)</span>
+							<span class="region-achievement">Board governance of a global subsea network spanning Asia, Middle East, and Europe. Guided $512M exit from distressed position.</span>
+						</div>
+					</div>
+					<div class="region-tags">
+						<span class="tag tag-gold">LatAm Regulatory</span>
+						<span class="tag tag-gold">Subsea Networks</span>
+						<span class="tag tag-gold">Cross-Border M&amp;A</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- What Global Means in Practice -->
+			<div class="global-insight">
+				<div class="global-insight-title">What This Means for a Board</div>
+				<div class="global-insight-grid">
+					<div class="global-insight-item">
+						<div class="global-insight-num">7+</div>
+						<div class="global-insight-label">Regulatory regimes navigated (FCC, Ofcom, BaFin, JCRA, CRC, Anatel, OSIPTEL)</div>
+					</div>
+					<div class="global-insight-item">
+						<div class="global-insight-num">5</div>
+						<div class="global-insight-label">Corporate law jurisdictions governed under (US, UK, Ireland, Jersey, Bermuda)</div>
+					</div>
+					<div class="global-insight-item">
+						<div class="global-insight-num">4</div>
+						<div class="global-insight-label">Cross-border M&amp;A transactions with direct board involvement</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+	<!-- Awards Section -->
+	<section id="awards" class="section awards">
+		<div class="section-container">
+			<div class="gold-line"></div>
+			<div class="section-label">RECOGNITION</div>
+			<h2 class="section-title">Awards &amp; Industry Profile</h2>
+			<p class="section-subtitle">A career recognized by peers, industry bodies, and the business press across three decades in global infrastructure.</p>
+
+			<div style="margin-top: 2.5rem;">
+				<h3 style="font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; font-weight: 700;">Media &amp; Industry Coverage</h3>
+
+				<div class="media-grid">
+					<a class="media-card" href="https://channeleye.media/jt-appoints-new-chair-and-non-executive-director-to-the-board/" target="_blank" rel="noopener">
+						<div class="media-source">Channel Eye</div>
+						<div class="media-title">JT Appoints New Chair and NED</div>
+						<div class="media-year">2025. Brian named Non-Executive Director of JT Group.</div>
+					</a>
+
+					<a class="media-card" href="https://issuu.com/hottelecom/docs/brian_article_2018_magazine" target="_blank" rel="noopener">
+						<div class="media-source">HOT TELECOM / Issuu</div>
+						<div class="media-title">"Vodafone Carrier Services 2.0"</div>
+						<div class="media-year">2018. On the digital transformation and next phase of VCS.</div>
+					</a>
+
+					<a class="media-card" href="https://www.hottelecom.com/hot-interviews/interview-april-2015.html" target="_blank" rel="noopener">
+						<div class="media-source">HOT TELECOM</div>
+						<div class="media-title">"A Force to Be Reckoned With"</div>
+						<div class="media-year">2015. On VCS strategy, growth, and competitive positioning.</div>
+					</a>
+
+					<a class="media-card" href="https://www.capacitymedia.com/article/29ot6i0dzshi4swykuebk/big-interview/brian-fitzpatrick-vodafone-carrier-services-a-year-to-remember" target="_blank" rel="noopener">
+						<div class="media-source">Capacity Media</div>
+						<div class="media-title">"A Year to Remember"</div>
+						<div class="media-year">2014. Year-end feature after winning Executive of the Year.</div>
+					</a>
+
+					<a class="media-card" href="https://www.capacitymedia.com/article/29ot61lsrhmny7o3efhfk/big-interview/brian-fitzpatrick-vodafone-carrier-services-starting-from-the-top" target="_blank" rel="noopener">
+						<div class="media-source">Capacity Media</div>
+						<div class="media-title">"Starting from the Top"</div>
+						<div class="media-year">2013. Big Interview on his appointment to lead VCS.</div>
+					</a>
+
+					<a class="media-card" href="https://www.lightreading.com/services/vodafone-appoints-carrier-services-director" target="_blank" rel="noopener">
+						<div class="media-source">Light Reading</div>
+						<div class="media-title">Vodafone Appoints Carrier Services Director</div>
+						<div class="media-year">2013. Trade press coverage of his appointment.</div>
+					</a>
+				</div>
+			</div>
+
+			<div style="margin-top: 2.5rem;">
+				<h3 style="font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; font-weight: 700;">Industry Awards</h3>
+
+				<div class="awards-grid">
+					<div class="award-card">
+						<div class="award-year">2016 to 2019</div>
+						<div class="award-name">Highest Employee Engagement in Vodafone Group</div>
+						<div class="award-context">Achieved the top engagement scores across the entire Vodafone Group, spanning a 30+ country workforce.</div>
+					</div>
+
+					<div class="award-card">
+						<div class="award-year">2017</div>
+						<div class="award-name">Best Network Transformation</div>
+						<div class="award-context">World Communication Awards. VCS recognized for SDN/NFV transformation and global network modernization programme.</div>
+					</div>
+
+					<div class="award-card">
+						<div class="award-year">2016 &amp; 2017</div>
+						<div class="award-name">Best Wholesale Operator</div>
+						<div class="award-context">ATLANTIC-ACM Awards. Vodafone Carrier Services named top global wholesale operator for two consecutive years under Brian's leadership.</div>
+					</div>
+
+					<div class="award-card">
+						<div class="award-year">2014</div>
+						<div class="award-name">Executive of the Year (Leadership)</div>
+						<div class="award-context">Global Carrier Awards. Recognized for transforming Vodafone Carrier Services into the world's largest international voice carrier by volume.</div>
+					</div>
+
+					<div class="award-card">
+						<div class="award-year">2003</div>
+						<div class="award-name">Ernst &amp; Young Entrepreneur of the Year</div>
+						<div class="award-context">Leadership Category. Recognized during Frontier/Citizens Carrier tenure for building a top-tier US fiber network business.</div>
+					</div>
+				</div>
+			</div>
+
+			<div style="margin-top: 2.5rem;">
+				<h3 style="font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; font-weight: 700;">Education</h3>
+
+				<div class="edu-compact">
+					<div class="edu-compact-item">
+						<div class="edu-compact-degree">MBA, Business Administration</div>
+						<div class="edu-compact-school">Darden School of Business, University of Virginia</div>
+					</div>
+					<div class="edu-compact-item">
+						<div class="edu-compact-degree">BA, Economics &amp; History</div>
+						<div class="edu-compact-school">University of Rochester, New York</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Contact Section -->
+	<section id="contact" class="section contact">
+		<div class="section-container">
+			<h2 class="section-title" style="margin-bottom: 0.5rem;">Get in Touch</h2>
+			<p class="section-subtitle" style="margin-bottom: 2rem; max-width: 600px;">Available for board opportunities, strategic advisory work, and conversations about infrastructure transformation.</p>
+
+			<div class="contact-links">
+				<button class="contact-btn" onclick="window.location.href='mailto:brian@fitzpatrick.io'; return false;">Email</button>
+				<button class="contact-btn" onclick="window.location.href='https://www.linkedin.com/in/brian-fitzpatrick-bb390435'; return false;">LinkedIn</button>
+				<button class="contact-btn" onclick="window.location.href='tel:+14155551234'; return false;">Phone</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer>
+		&copy; 2026 Brian Fitzpatrick. All rights reserved.
+	</footer>
+
+	<script>
+		function toggleContactDrop(e) {
+			e.stopPropagation();
+			var menu = document.getElementById('contactDrop');
+			menu.classList.toggle('open');
+		}
+		document.addEventListener('click', function(e) {
+			var menu = document.getElementById('contactDrop');
+			if(menu && !e.target.closest('.nav-dropdown')) menu.classList.remove('open');
+		});
+
+		function showSection(sectionId) {
+			document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('visible'); });
+			var el = document.getElementById(sectionId);
+			if(el) el.classList.add('visible');
+			document.querySelectorAll('.nav-links a').forEach(function(a){ a.classList.remove('active'); });
+			document.querySelectorAll('.nav-links a').forEach(function(a){
+				if(a.getAttribute('onclick') && a.getAttribute('onclick').indexOf("'"+sectionId+"'") > -1) a.classList.add('active');
+			});
+			window.scrollTo(0,0);
+		}
+
+		function showCase(id, el) {
+			document.querySelectorAll('.case-tab').forEach(function(t){ t.classList.remove('active'); });
+			el.classList.add('active');
+			document.querySelectorAll('[id^="casePanel-"]').forEach(function(p){ p.classList.remove('visible'); });
+			var panel = document.getElementById('casePanel-' + id);
+			if(panel) panel.classList.add('visible');
+		}
+
+		// Nav scroll fade detection
+		(function(){
+			var navLinks = document.querySelector('.nav-links');
+			if(!navLinks) return;
+			function updateScrollFade(){
+				var sl = navLinks.scrollLeft;
+				var mx = navLinks.scrollWidth - navLinks.clientWidth;
+				navLinks.classList.remove('scrolled-end','scrolled-mid');
+				if(sl > 0 && sl < mx) navLinks.classList.add('scrolled-mid');
+				else if(sl >= mx && mx > 0) navLinks.classList.add('scrolled-end');
+			}
+			navLinks.addEventListener('scroll', updateScrollFade);
+			window.addEventListener('resize', updateScrollFade);
+			updateScrollFade();
+		})();
+
+		document.addEventListener('DOMContentLoaded', function(){ showSection('home'); });
+	</script>
+</body>
+</html>
